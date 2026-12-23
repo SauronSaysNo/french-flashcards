@@ -41,15 +41,15 @@
   const strength = c =>
     !c ? 0 : c.step < 2 ? 1 : c.int < 7 ? 2 : c.int < 21 ? 3 : 4;
 
-  function dueWords(words, cards, day) {
-    return words.filter(w => cards[w] && cards[w].due <= day)
+  function duePhrases(phrases, cards, day) {
+    return phrases.filter(w => cards[w] && cards[w].due <= day)
       .sort((a, b) => cards[a].due - cards[b].due);
   }
 
-  // Reviews first, with new words spread evenly between them.
-  function buildQueue(words, cards, day, newCount) {
-    const due = dueWords(words, cards, day);
-    const fresh = words.filter(w => !cards[w]).slice(0, Math.max(0, newCount));
+  // Reviews first, with new phrases spread evenly between them.
+  function buildQueue(phrases, cards, day, newCount) {
+    const due = duePhrases(phrases, cards, day);
+    const fresh = phrases.filter(w => !cards[w]).slice(0, Math.max(0, newCount));
     if (!fresh.length) return due;
     const every = Math.floor(due.length / fresh.length);
     const out = [];
@@ -61,6 +61,6 @@
     return out.concat(due.slice(d));
   }
 
-  root.SRS = { today, grade, strength, dueWords, buildQueue };
+  root.SRS = { today, grade, strength, duePhrases, buildQueue };
   if (typeof module !== 'undefined') module.exports = root.SRS;
 })(globalThis);

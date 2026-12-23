@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Cent mots: French flash cards",
-  "short_name": "Cent mots",
-  "description": "The 100 most used French words, with grammar and phrases.",
+  "name": "Cent phrases: French flash cards",
+  "short_name": "Cent phrases",
+  "description": "100 everyday French phrases, with grammar and examples.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
